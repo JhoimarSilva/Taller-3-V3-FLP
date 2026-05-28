@@ -91,3 +91,17 @@
 
 (define show-the-datatypes
   (lambda () (sllgen:list-define-datatypes lexico gramatica)))
+
+
+;------------------------------------------------------------------------------------
+;El FrontEnd (Análisis léxico (scanner) y sintáctico (parser) integrados)
+
+(define scan&parse
+  (sllgen:make-string-parser lexico gramatica))
+
+;El Analizador Léxico (Scanner)
+
+(define just-scan
+  (sllgen:make-string-scanner lexico gramatica))
+
+;------------------------------------------------------------------------------------
