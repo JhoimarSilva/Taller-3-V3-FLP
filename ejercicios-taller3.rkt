@@ -3,3 +3,91 @@
 ;;Santiago Nuñez - 2225625
 ;;Jhoimar Silva - 2177167
 
+;;------------------------------------------------------------------------------------
+
+;;Definición BNF para las expresiones del lenguaje
+;;  <programa>       ::= <expresion>
+;;                      un-programa (exp)
+;;  <expresion>    ::= <numero>
+;;                     numero-lit (num)
+;;                 ::= <identificador>
+;;                      var-exp (id)
+;;                 ::= (<expresion> <primitiva-binaria> <expresion>)
+;;                      primapp-bin-exp (exp1 prim-binaria exp2)
+;;                 ::= <primitiva-unaria> (<expresion>)
+;;                     primapp-un-exp (prim-unaria exp)
+;;                 ::= Si <expresion> entonces <expresion> sino <expresion> finSi
+;;                     condicional-exp (test-exp true-exp false-exp)
+;;                 ::= declarar (<identificador> = <expresion> (;)){ <expresion> }
+;;                     variableLocal-exp(ids exps cuerpo)
+;; 
+;; <primitiva-binaria> := +
+;;                     primitiva-suma
+;;                     := ~
+;;                     primitiva-resta
+;;                     := /
+;;                     primitiva-div
+;;                     := *
+;;                     primitiva-multi
+;;                     := concat
+;;                     primitiva-concat
+;;
+;; <primitiva-unaria> := longitud
+;;                    primitiva-longitud
+;;                    := add1
+;;                    primitiva-add1
+;;                    := sub1
+;;                    primitiva-sub1
+;;------------------------------------------------------------------------------------
+
+;;------------------------------------------------------------------------------------
+
+;;Especificación léxica
+
+(define lexico
+'(
+  (espacio (whitespace) skip)
+  (comment("%" (arbno (not #\newline))) skip)
+  (identificador("@" letter (arbno (or letter digit "?"))) symbol)
+  (numero(digit (arbno digit)) number)
+  (numero("-" digit (arbno digit)) number)
+  (numero(digit(arbno digit) "." digit (arbno digit))number)
+  (numero ("-" digit(arbno digit) "." digit (arbno digit))number)
+  (texto ((arbno (or letter "," ":" "-" "?")))string)
+  ))
+
+;;------------------------------------------------------------------------------------
+
+;;Especificación sintáctica (gramática)
+(define gramatica
+  '(
+    (programa (expresion) un-programa)
+    
+    (expresion (numero) numero-lit)
+    (expresion ("/"  texto "/") texto-lit)
+    (expresion (identificador) var-exp)
+    (expresion ("(" expresion primitiva-binaria expresion")") primapp-bin-exp)
+    (expresion (primitiva-unaria "(" expresion ")") primapp-un-exp)
+    (expresion ("Si" expresion "entonces" expresion "sino" expresion "finSi") condicional-exp)
+    (expresion ("declarar" "(" (arbno identificador "=" expresion ";") ")" "{" expresion "}") variableLocal-exp)
+
+    (primitiva-binaria ("+") primitiva-suma)
+    (primitiva-binaria ("~") primitiva-resta)
+    (primitiva-binaria ("*") primitiva-multi)
+    (primitiva-binaria ("/") primitiva-div)
+    (primitiva-binaria ("concat") primitiva-concat)
+    
+    (primitiva-unaria ("longitud") primitiva-longitud)
+    (primitiva-unaria ("add1") primitiva-add1)
+    (primitiva-unaria ("sub1") primitiva-sub1)
+
+    ))
+
+;------------------------------------------------------------------------------------
+;Tipos de datos para la sintaxis abstracta de la gramática
+
+
+(sllgen:make-define-datatypes lexico gramatica)
+
+(define show-the-datatypes
+  (lambda () (sllgen:list-define-datatypes lexico gramatica)))
