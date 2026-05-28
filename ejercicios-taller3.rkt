@@ -105,3 +105,51 @@
   (sllgen:make-string-scanner lexico gramatica))
 
 ;------------------------------------------------------------------------------------
+
+;;Ambiente
+
+;definición del tipo de dato ambiente
+(define-datatype ambiente ambiente?
+  (empty-env-record)
+  (extended-env-record (syms (list-of symbol?))
+                       (vals (list-of scheme-value?))
+                       (env ambiente?))
+  (recursively-extended-env-record (proc-names (list-of symbol?))
+                                   (idss (list-of (list-of symbol?)))
+                                   (bodies (list-of expresion?))
+                                   (env ambiente?)))
+(define scheme-value? (lambda (v) #t))
+
+;función que crea un ambiente vacío
+(define empty-env  
+  (lambda ()
+    (empty-env-record)))
+
+;función que crea un ambiente extendido
+(define extend-env
+  (lambda (syms vals env)
+    (extended-env-record syms vals env)))
+
+; Ambiente inicial
+(define init-env
+  (lambda ()
+    (extend-env
+     '(@a @b @c @d @e)
+     '(1 2 3 "hola" "FLP")
+     (empty-env))))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
