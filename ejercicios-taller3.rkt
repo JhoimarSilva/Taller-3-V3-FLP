@@ -3,8 +3,6 @@
 ;;Santiago Nuñez - 2225625
 ;;Jhoimar Silva - 2177167
 
-<<<<<<< Updated upstream
-=======
 ;;------------------------------------------------------------------------------------
 
 ;;Definición BNF para las expresiones del lenguaje
@@ -176,6 +174,31 @@
       (cerradura (ids body env)
                (evaluar-expresion body (extend-env ids args env))))))
 
+; Funcion que aplica las operaciones unarias (las del tipo primitiva-unaria)
+(define aplicar-primitiva-unaria
+  (lambda (t-primitiva-unaria exp-1)
+    (cases primitiva-unaria t-primitiva-unaria
+      (primitiva-longitud () (string-length exp-1))
+      (primitiva-add1 () (+ exp-1 1))
+      (primitiva-sub1 () (- exp-1 1))
+    )
+  )
+)
+
+; Funciones auxiliar para encontrar la posición de un símboloen la lista de símbolos de unambiente
+(define list-find-position
+  (lambda (sym los)
+    (list-index (lambda (sym1) (eqv? sym1 sym)) los)))
+(define list-index
+  (lambda (pred ls)
+    (cond
+      ((null? ls) #f)
+      ((pred (car ls)) 0)
+      (else (let ((list-index-r (list-index pred (cdr ls))))
+              (if (number? list-index-r)
+                (+ list-index-r 1)
+                #f))))))
+
 ;------------------------------------------------------------------------------------
 ;;Ambiente
 
@@ -225,4 +248,3 @@
 
 
 
->>>>>>> Stashed changes
