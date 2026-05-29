@@ -139,6 +139,56 @@
      (empty-env))))
 
 
+;El Interpretador (FrontEnd + Evaluación + señal para lectura ):
+
+(define interpretador
+  (sllgen:make-rep-loop "--> "
+    (lambda (pgm) (evaluar-programa  pgm))
+    (sllgen:make-stream-parser 
+      lexico
+      gramatica)))
+
+;------------------------------------------------------------------------------------
+
+; función que evalúa un programa teniendo en cuenta un ambiente dado (se inicializa dentro del programa)
+(define evaluar-programa
+  (lambda (pgm)
+    (cases programa pgm
+      (un-programa (exp)
+                 (evaluar-expresion exp (init-env))))))
+
+;------------------------------------------------------------------------------------
+
+; Evalua la expresión en el ambiente de entrada
+;(define evaluar-expresion
+; (lambda (exp env)
+;   (cases expresion exp
+;     (numero-lit (num) num)
+;     (texto-lit (txt) (substring txt 1 (- (string-length txt) 1)))
+;     (var-exp (id) (buscar-variable env id))
+;     (primapp-bin-exp (exp1 prim-binaria exp2) (aplicar-primitiva-binaria prim-binaria (evaluar-expresion exp1 env) (evaluar-expresion exp2 env)))
+;     (primapp-un-exp (prim-unaria exp) (aplicar-primitiva-unaria prim-unaria (evaluar-expresion exp env)))
+;     (condicional-exp (test-exp true-exp false-exp)
+;      (if (valor-verdad? (evaluar-expresion test-exp env))
+;         (evaluar-expresion true-exp env)
+;         (evaluar-expresion false-exp env)))
+;     (variableLocal-exp (ids exps cuerpo)
+;       (let ((args (eval-exps exps env)))
+;         (evaluar-expresion cuerpo (extend-env ids args env))))
+;      (procedimiento-ex (ids cuerpo) (cerradura ids cuerpo env))
+;      (app-exp (exp exps)
+;        (let ((proc (evaluar-expresion exp env)) (args (eval-exps exps env)))
+;          (if (procVal? proc)
+;              (apply-procedure proc args)
+;              (eopl:error 'evaluar-expresion "Attempt to apply non-procedure ~s" proc))))
+;      (rec-exp (proc-names idss bodies bodyletrec)
+;        (evaluar-expresion bodyletrec
+;        (extend-env-recursively proc-names idss bodies env)))
+;    )
+;  )
+;)
+
+;------------------------------------------------------------------------------------
 
 
 
